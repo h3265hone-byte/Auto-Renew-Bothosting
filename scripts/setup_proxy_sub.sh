@@ -24,19 +24,10 @@ if [ -z "$NODE_LINK" ]; then
   exit 0
 fi
 
-# ---------- 单节点链接：沿用官方脚本 ----------
-if [[ "$LOWER" != http://* && "$LOWER" != https://* ]]; then
-  echo "[INFO] 🔗 单节点链接 -> 官方 setup_proxy.sh"
-  if bash <(wget -qO- https://main.ssss.nyc.mn/setup_proxy.sh); then
-    exit 0
-  fi
-  echo "[WARN] ⚠️ 官方 setup_proxy.sh 失败 -> 显式直连"
-  env_say "IS_PROXY=false"
-  exit 1
-fi
-
-# ---------- 订阅链接模式 ----------
-echo "[INFO] 🔗 订阅链接模式：自动选优（urltest）"
+# ---------- 单节点/订阅链接：统一走本地解析（sub_to_singbox.py 支持两者）----------
+# 原上游单节点模式会执行远程脚本 main.ssss.nyc.mn/setup_proxy.sh，已移除：
+# 运行时环境含账号密码，远程脚本是供应链风险；本地解析器功能等价。
+echo "[INFO] 🔗 本地解析模式：自动选优（urltest）"
 
 # 1) 确保有 sing-box（同官方脚本的版本获取逻辑）
 if [ ! -x ./sing-box ]; then
